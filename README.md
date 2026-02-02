@@ -4,13 +4,12 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/SciIBI.git
+git clone https://github.com/VILab-Drexel/SciIBI.git
 cd SciIBI
 
 # Create virtual environment
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# or: venv\Scripts\activate  # Windows
+source venv/bin/activate  # Linux
 
 # Install dependencies
 pip install -r requirements.txt
