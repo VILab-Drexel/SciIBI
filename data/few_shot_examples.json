@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "dataset": "discourse_data.csv",
+    "total_samples": 113,
+    "total_examples": 12,
+    "per_class": {
+      "Big Idea": 3,
+      "Discourse 1": 3,
+      "Discourse 2": 3,
+      "Discourse 3": 3
+    },
+    "selection_strategy": "contrastive_learning",
+    "selection_date": "2025-11-27",
+    "criteria": [
+      "Selected from correctly predicted samples (Llama-3.3-70B zero-shot)",
+      "Designed to address major confusion patterns:",
+      "  - D3 vs D1 (pressing for evidence vs eliciting ideas)",
+      "  - D1 vs D2 (adapting to ideas vs framing activity)",
+      "  - Big Idea vs D1 (explaining mechanisms vs eliciting ideas)",
+      "  - D3 vs Big Idea (students constructing vs teacher explaining)",
+      "  - D3 vs D2 (evidence-based arguments vs activity framing)"
+    ],
+    "confusion_targets": {
+      "Big Idea vs Discourse 1": "Show Big Idea uses models to EXPLAIN mechanisms, not just elicit ideas",
+      "Discourse 1 vs Discourse 2": "Show D1 ADAPTS to student ideas, D2 FRAMES activity work",
+      "Discourse 1 vs Discourse 3": "Show D1 ELICITS ideas to understand, D3 PRESSES for evidence",
+      "Discourse 3 vs Big Idea": "Show D3 is students CONSTRUCTING explanations, Big Idea is teacher EXPLAINING",
+      "Discourse 3 vs Discourse 2": "Show D3 focuses on EVIDENCE-BASED ARGUMENTS, D2 on activity HOW-TO"
+    }
+  },
+  "examples": {
+    "Big Idea": [
+      {
+        "clip_name": "2021 NSTA Awards： Robert E  Yager-1-1",
+        "subcategory": null,
+        "description": "Focus on topic or things - Teacher explains photosynthesis inputs/outputs using model",
+        "contrastive_note": "Uses model (photosynthesis) to explain underlying mechanisms, NOT eliciting student ideas",
+        "cot_reasoning": "The teacher explained the specific details of photosynthesis, but did not guide the students to abstract a model based this concrete phenomena."
+      },
+      {
+        "clip_name": "2021 NSTA Awards： Vernier Award-1-4",
+        "subcategory": null,
+        "description": "Explanatory model focus - Teacher explains magnetic conduction and induced current",
+        "contrastive_note": "Discusses unobservable processes (flux change, induced field) to explain phenomena",
+        "cot_reasoning": "The teacher established a connection between the phenomenon of a magnet passing through a copper tube and Lenz's law."
+      },
+      {
+        "clip_name": "Developing and Using Models of Atomic Structure Part 1： What NGSS Looks Like in the Classroom-1-1",
+        "subcategory": null,
+        "description": "Explanatory model focus - Teacher guides drawing atom model to explain Thompson observations",
+        "contrastive_note": "Focus is on models explaining UNDERLYING PROCESSES, not on collecting student thinking",
+        "cot_reasoning": "The teacher guided students to construct a model explaining atomic structure based on the phenomenon of cathode rays."
+      }
+    ],
+    "Discourse 1": [
+      {
+        "clip_name": "2019 NSTA Distinguished Teaching Award-2-1",
+        "subcategory": null,
+        "description": "Monitoring and reteaching ideas - Open-ended questions to understand student thinking",
+        "contrastive_note": "Questions aim to UNDERSTAND student thinking and ADAPT instruction, not frame activity",
+        "cot_reasoning": "The teacher engages in one-on-one tutoring, first having the student compare the differences between two scenarios. After confirming that the student's answer is correct, the teacher continues with the lesson."
+      },
+      {
+        "clip_name": "Developing and Using Models of Atomic Structure Part 2： What NGSS Looks Like in the Classroom-1-2",
+        "subcategory": null,
+        "description": "Referencing students' ideas and adapts instruction - Adapting in real-time based on responses",
+        "contrastive_note": "Teacher ADAPTS instruction based on student ideas about charge, showing D1 responsiveness",
+        "cot_reasoning": "The teacher discovered students had misconceptions about protons, neutrons, and electrons through dialogue. Then she guided the students to recall previous experiments and clarify the relationships between the core concepts."
+      },
+      {
+        "clip_name": "Developing and Using Models of Atomic Structure Part 3： What NGSS Looks Like in the Classroom-1-2",
+        "subcategory": null,
+        "description": "Eliciting students' initial and unfolding understandings - Exploring student ideas about electric field",
+        "contrastive_note": "Focus is EXPLORING and UNDERSTANDING student ideas, not pressing for justified explanations",
+        "cot_reasoning": "The teacher asked the students what relationships they observed from the phenomena, focusing on their initial understanding of the experimental observations."
+      }
+    ],
+    "Discourse 2": [
+      {
+        "clip_name": "2018 DuPont Pioneer Excellence in Agricultural Science Education Award-2-1",
+        "subcategory": null,
+        "description": "Primarily focusing on procedure - Introducing activity with measurement instructions",
+        "contrastive_note": "FRAMING the WHAT and HOW of activity (measuring elk antlers), not adapting to ideas",
+        "cot_reasoning": "The teacher provides a handout, allowing students to conduct measurements following the given steps."
+      },
+      {
+        "clip_name": "2019 Northrop Grumman Award-1-2",
+        "subcategory": null,
+        "description": "Discovering or confirming science Ideas - Guiding observations about density and buoyancy",
+        "contrastive_note": "FRAMING intellectual work by focusing on EVIDENCE from investigation, not eliciting ideas",
+        "cot_reasoning": "Determine the relative densities of two substances through experiments, and build an understanding of density."
+      },
+      {
+        "clip_name": "2019 Shell Science Lab Regional Challenge-1-3",
+        "subcategory": null,
+        "description": "Discovering or confirming science Ideas - Guiding observation and description of tornado",
+        "contrastive_note": "Emphasizing WHAT TO OBSERVE and HOW TO INTERPRET, framing the investigation focus",
+        "cot_reasoning": "Teachers help students build their understanding of tornadoes through experiments."
+      }
+    ],
+    "Discourse 3": [
+      {
+        "clip_name": "2021 NSTA Awards： Vernier Award-1-1",
+        "subcategory": null,
+        "description": "No press for scientific explanation - Guiding thinking about momentum and energy conservation",
+        "contrastive_note": "PRESSING students to think about EVIDENCE and REASONING for conservation concepts",
+        "cot_reasoning": "The teacher explained the reasons for the change in the object's momentum, but the students did not participate in any of the explanations."
+      },
+      {
+        "clip_name": "Building Ideas Over Time： What NGSS Looks Like in the Classroom-1-2",
+        "subcategory": null,
+        "description": "How/partial why explanation - Pressing for mechanism of how friction creates charge",
+        "contrastive_note": "PRESSING for EVIDENCE-BASED explanation of UNDERLYING MECHANISM, not just eliciting ideas",
+        "cot_reasoning": "The student explained the source of the negative charge in the Van de Graaff generator, but did not explain the working principle of the entire generator."
+      },
+      {
+        "clip_name": "Developing and Using Models of Atomic Structure Part 2： What NGSS Looks Like in the Classroom-1-5",
+        "subcategory": null,
+        "description": "How/partial why explanation - Pressing for evidence-based explanation of atom charge and attraction",
+        "contrastive_note": "Focus on CONSTRUCTING COHERENT EXPLANATIONS with EVIDENCE and REASONING, showing D3 rigor",
+        "cot_reasoning": "The student explained why a neutral object is attracted to a negatively charged substance."
+      }
+    ]
+  }
+}

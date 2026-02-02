@@ -1,0 +1,29 @@
+# Core dependencies for SciIBI benchmark
+
+# PyTorch (adjust version for your CUDA version)
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Transformers and model loading
+transformers>=4.35.0
+accelerate>=0.25.0
+bitsandbytes>=0.41.0  # For 4-bit quantization
+sentencepiece>=0.1.99
+protobuf>=3.20.0
+
+# Data processing
+pandas>=2.0.0
+numpy>=1.24.0
+pillow>=10.0.0
+
+# Audio processing (optional, for audio modality)
+# ffmpeg-python>=0.2.0
+
+# API clients (for API-based models)
+openai>=1.0.0  # For GPT-4o
+anthropic>=0.20.0  # For Claude Sonnet 4.5
+google-generativeai>=0.3.0  # For Gemini
+
+# Utilities
+tqdm>=4.65.0
+requests>=2.31.0
